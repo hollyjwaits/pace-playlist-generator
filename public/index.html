@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pace Playlist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polygon points="10,8 16,12 10,16"/>
+        </svg>
+        Pace Playlist
+      </div>
+      <p class="tagline">Match your music to your miles</p>
+    </header>
+
+    <!-- Auth bar -->
+    <div class="auth-bar" id="auth-bar">
+      <div class="auth-status" id="auth-status">
+        <span class="status-dot disconnected" id="status-dot"></span>
+        <span id="status-label">Not connected to Spotify</span>
+      </div>
+      <button class="btn btn-spotify" id="connect-btn">Connect Spotify</button>
+      <button class="btn btn-ghost" id="disconnect-btn" style="display:none">Disconnect</button>
+    </div>
+
+    <!-- Main card -->
+    <div class="card" id="main-card">
+
+      <div class="pace-section">
+        <div class="mode-toggle" role="group" aria-label="Input mode">
+          <button class="mode-btn active" id="mode-pace-btn">Pace</button>
+          <button class="mode-btn" id="mode-spm-btn">Cadence (SPM)</button>
+        </div>
+        <label class="field-label" id="pace-label" for="pace-input">Your running pace</label>
+        <div class="pace-row">
+          <div class="pace-input-wrap">
+            <input
+              type="text"
+              id="pace-input"
+              class="pace-input"
+              placeholder="8:30"
+              maxlength="5"
+              autocomplete="off"
+              inputmode="numeric"
+            >
+            <span class="pace-unit" id="pace-unit">min / mile</span>
+          </div>
+          <div class="bpm-badge" id="bpm-badge">
+            <span class="bpm-num" id="bpm-num">—</span>
+            <span class="bpm-label">BPM</span>
+          </div>
+        </div>
+        <p class="field-hint" id="pace-hint">Enter pace as MM:SS, e.g. <strong>9:00</strong> for a 9-minute mile</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="options-section">
+        <div class="option-group">
+          <label class="field-label" for="playlist-name">Playlist name</label>
+          <input
+            type="text"
+            id="playlist-name"
+            class="text-input"
+            placeholder="Leave blank to auto-name"
+            maxlength="100"
+          >
+        </div>
+
+        <div class="option-group">
+          <label class="field-label">Playlist length</label>
+          <div class="duration-selector">
+            <button class="duration-btn" data-mins="30">30 min</button>
+            <button class="duration-btn active" data-mins="45">45 min</button>
+            <button class="duration-btn" data-mins="60">60 min</button>
+          </div>
+          <p class="field-hint" id="track-count-hint" style="margin-top:6px">≈ 13 songs</p>
+        </div>
+
+        <div class="option-group">
+          <label class="field-label">Genres <span class="field-hint-inline">(pick up to 5)</span></label>
+          <div class="genre-grid" id="genre-grid"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="generate-btn" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+        </svg>
+        Generate Playlist
+      </button>
+
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-state" id="loading-state" style="display:none">
+      <div class="spinner"></div>
+      <p>Finding songs at your pace…</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-card" id="error-card" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="error-icon">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span id="error-msg"></span>
+    </div>
+
+    <!-- Results -->
+    <div class="results-card" id="results-card" style="display:none">
+      <div class="results-header">
+        <div>
+          <h2 class="results-title" id="results-title">Your Playlist</h2>
+          <p class="results-meta" id="results-meta"></p>
+        </div>
+        <div class="results-actions">
+          <button class="btn btn-ghost btn-sm" id="shuffle-btn">↻ New Playlist</button>
+          <a href="#" id="open-spotify-btn" class="btn btn-spotify btn-sm" target="_blank" rel="noopener">
+            Open in Spotify ↗
+          </a>
+        </div>
+      </div>
+      <ul class="track-list" id="track-list"></ul>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
